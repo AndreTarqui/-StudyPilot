@@ -36,13 +36,14 @@ while True:
 
     if more_topics != "ja":
         break
-    else:
-        continue
 
 print("Anzahl der Themen:", len(topics))
 
-for item in topics:
-    print("Thema: " + str(item["topic"]))
-    print("Priorität: " + str(round(item["priority"], 2)))
+print("Deine Lernempfehlungen: \n --------------------------")
 
+for topics_item in sorted(topics, key=lambda t: t["priority"], reverse=True):
+    print("Thema: " + str(topics_item["topic"]))
+    print("Priorität: " + str(round(topics_item["priority"], 2)))
 
+topics.sort(key=lambda t: t["priority"], reverse=True)
+print("Empfohlenes Lernthema: ", topics[0]["topic"])
