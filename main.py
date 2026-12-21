@@ -2,6 +2,16 @@ import sys
 
 print("Willkommen bei StudyPilot!")
 topics = []
+def calculate_urgency(days_until_exam):
+            urgency = (1 + 28 / (7 + days_until_exam))
+            return urgency
+def calculate_study_need(mastery):
+            study_need = (6-mastery)
+            return study_need
+def calculate_priority(difficulty,mastery,days_until_exam):
+        priority = ((difficulty+study_need+urgency)/3)
+        return priority
+
 while True:
     subject=input("Welches Fach möchtest du lernen? \n")
     print("Fach:", subject)
@@ -16,9 +26,9 @@ while True:
         print("Ungültige Eingabe. Bitte gib gültige Werte ein.")
         sys.exit(1)
 
-    study_need=(6-mastery)
-    urgency = 1 + 28 / (7 + days_until_exam)
-    priority=(difficulty+study_need+urgency)/3
+    study_need=calculate_study_need(mastery)
+    urgency = calculate_urgency(days_until_exam)
+    priority=calculate_priority(mastery,days_until_exam,difficulty)
 
     topic_data = {
         "subject": subject,
