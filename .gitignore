@@ -14,3 +14,10 @@ topics.json
 # Practice files
 students.json
 json_practice.py
+
+# SQL practice
+sql_practice.py
+practice.db
+
+# Local SQLite database
+studypilot.db
