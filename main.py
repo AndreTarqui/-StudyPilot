@@ -93,26 +93,26 @@ def show_topics(topics):
             print("Tage bis zur Prüfung:",topics_item["days_until_exam"])
         else:
             print("Die Prüfung ist bereits vorbei.\n")
-print("Willkommen bei StudyPilot!")
-
-topics=load_topics()
-
-while True:
-    show_menu()
-    option = input("Wähle eine Option:\n")
-    if option == "1":
-        add_topic(topics)
-    elif option =="2":
-        show_topics(topics)
-    elif option =="3":
-        show_recommendations(topics)
-    elif option =="4":
-        print("Wissensstand aktualisieren")
-        update_mastery(topics)
-    elif option =="0":
-        print("Programm beenden")
-        break
-    else:
-        print("Ungültige Option, versuche es erneut.")
-
-print("Anzahl der Themen:", len(topics))
+def main():
+    print("Willkommen bei StudyPilot!")
+    topics=load_topics()
+    while True:
+        show_menu()
+        option = input("Wähle eine Option:\n")
+        if option == "1":
+            add_topic(topics)
+        elif option =="2":
+            show_topics(topics)
+        elif option =="3":
+            show_recommendations(topics)
+        elif option =="4":
+            print("Wissensstand aktualisieren")
+            update_mastery(topics)
+        elif option =="0":
+            print("Programm beenden")
+            break
+        else:
+            print("Ungültige Option, versuche es erneut.")
+    print("Anzahl der Themen:", len(topics))
+if __name__ == "__main__":
+    main()

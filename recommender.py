@@ -12,10 +12,9 @@ def calculate_days_until_exam(exam_date):
         return days_until_exam
 def refresh_topic(topic):
     days_until_exam = calculate_days_until_exam(topic["exam_date"])
-    topic["days_until_exam"] = calculate_days_until_exam(topic["exam_date"])
+    topic["days_until_exam"] = days_until_exam
     if days_until_exam <0:
         return False
-    topic["days_until_exam"]=calculate_days_until_exam(topic["exam_date"])
     topic["study_need"]=calculate_study_need(topic["mastery"])
     topic["urgency"]=calculate_urgency(topic["days_until_exam"])
     topic["priority"]=calculate_priority(topic["difficulty"],topic["mastery"],days_until_exam)
