@@ -1,4 +1,5 @@
-from recommender import (calculate_study_need, calculate_priority, calculate_urgency)
+from recommender import (calculate_study_need, calculate_priority, calculate_urgency,calculate_days_until_exam, refresh_topic)
+from storage import save_topics, load_topics
 def update_mastery(topics):
     if not topics:
             print("Kein Thema vorhanden.")
@@ -7,12 +8,15 @@ def update_mastery(topics):
     try:
         topic_to_modify=int(input("Wähle das Thema zum Bearbeiten aus: \n"))
         if 1 <= topic_to_modify <= len(topics):
+            selected_topic = topics[topic_to_modify - 1]
+            if not refresh_topic(selected_topic):            
+                print("Die Prüfung ist bereits vorbei.")
+                return
             new_mastery=int(input("Gib den neuen Wissensstand ein: \n"))
             if 1<= new_mastery <=5:
-                selected_topic = topics[topic_to_modify - 1]
-                selected_topic["mastery"]=new_mastery
-                selected_topic["study_need"]=calculate_study_need(new_mastery)
-                selected_topic["priority"]=calculate_priority(selected_topic["difficulty"],new_mastery,selected_topic["days_until_exam"])
+                selected_topic["mastery"] = new_mastery
+                refresh_topic(selected_topic)
+                save_topics(topics)
                 print("Wissensstand korrekt angepasst")
             else:
                 print("Der eingegebene Wert ist ungültig.")
@@ -24,15 +28,19 @@ def update_mastery(topics):
 def show_menu():    
     print("1. Thema hinzufügen\n2. Alle Themen anzeigen\n3. Lernempfehlungen anzeigen\n4. Wissensstand aktualisieren\n0. Programm beenden")
 def show_recommendations(topics):
-    if not topics:
-        print("Kein Thema vorhanden.")
-        return
-    topics.sort(key=lambda t: t["priority"], reverse=True)
-    print("Deine Lernempfehlungen: \n --------------------------")
+    active_topics=[]
     for topics_item in topics:
+        if refresh_topic(topics_item):
+            active_topics.append(topics_item)
+    if not active_topics:
+        print("Keine aktiven Lernthemen vorhanden.")
+        return
+    active_topics.sort(key=lambda t: t["priority"], reverse=True)
+    print("Deine Lernempfehlungen: \n --------------------------")
+    for topics_item in active_topics:
         print("Thema: " + str(topics_item["topic"]))
         print("Priorität: " + str(round(topics_item["priority"], 2)))
-    print("Empfohlenes Lernthema: ", topics[0]["topic"],)
+    print("Empfohlenes Lernthema: ", active_topics[0]["topic"],)
 def add_topic(topics):
     subject=input("Welches Fach möchtest du lernen? \n")
     print("Fach:", subject)
@@ -42,14 +50,15 @@ def add_topic(topics):
         try:
             difficulty=int(input("Wie schwierig ist das Thema auf einer Skala von 1 bis 5? \n"))
             mastery=int(input("Wie gut beherrschst du das Thema bereits auf einer Skala von 1 bis 5? \n"))
-            days_until_exam=int(input("Wie viele Tage bleiben bis zur Prüfung? \n"))
+            exam_date = input("Wann findet deine Prüfung statt? (TT.MM.JJJJ)\n")
+            days_until_exam = calculate_days_until_exam(exam_date)
             if difficulty<1 or difficulty>5 or mastery<1 or mastery>5 or days_until_exam<0:
                 print("Ungültige Eingabe. Bitte gib gültige Werte ein.")
                 continue
             else:
                 break
         except ValueError:
-            print("Das ist keine gültige Zahl")
+            print("Ungültige Eingabe. Überprüfe deine Angaben.")
             continue
 
     study_need=calculate_study_need(mastery)
@@ -64,10 +73,12 @@ def add_topic(topics):
         "days_until_exam": days_until_exam,
         "study_need": study_need,
         "urgency": urgency,
-        "priority": priority 
+        "priority": priority,
+        "exam_date": exam_date
     }
 
     topics.append(topic_data)
+    save_topics(topics)
     print("Thema erfolgreich hinzugefügt!")
 def show_topics(topics):
     if not topics:
@@ -78,10 +89,13 @@ def show_topics(topics):
         print("Fach:",topics_item["subject"])
         print("Schwierigkeitsgrad:",topics_item["difficulty"])
         print("Wissensstand:",topics_item["mastery"])
-        print("Tage bis zur Prüfung:",topics_item["days_until_exam"])
+        if refresh_topic(topics_item):
+            print("Tage bis zur Prüfung:",topics_item["days_until_exam"])
+        else:
+            print("Die Prüfung ist bereits vorbei.\n")
 print("Willkommen bei StudyPilot!")
 
-topics = []
+topics=load_topics()
 
 while True:
     show_menu()

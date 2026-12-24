@@ -7,3 +7,11 @@ __pycache__/
 
 # Environment variables
 .env
+
+.venv/
+__pycache__/
+*.pyc
+g
+topics.json
+students.json
+json_practice.py
