@@ -8,10 +8,9 @@ __pycache__/
 # Environment variables
 .env
 
-.venv/
-__pycache__/
-*.pyc
-g
+# Local user data
 topics.json
+
+# Practice files
 students.json
 json_practice.py
