@@ -19,5 +19,5 @@ json_practice.py
 sql_practice.py
 practice.db
 
-# Local SQLite database
-studypilot.db
+# Local SQLite databases
+*.db

@@ -28,7 +28,7 @@ def update_mastery(topics):
 def show_menu():    
     print("1. Thema hinzufügen\n2. Alle Themen anzeigen\n3. Lernempfehlungen anzeigen\n4. Wissensstand aktualisieren\n0. Programm beenden")
 def show_recommendations(topics):
-    active_topics=[]
+    active_topics = []
     for topics_item in topics:
         if refresh_topic(topics_item):
             active_topics.append(topics_item)
