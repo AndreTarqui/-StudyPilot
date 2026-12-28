@@ -1,13 +1,14 @@
+from datetime import date, timedelta
+
 from recommender import (
-    calculate_urgency,
+    calculate_days_until_exam,
     calculate_priority,
     calculate_study_need,
-    calculate_days_until_exam,
-    refresh_topic,
+    calculate_urgency,
     convert_exam_date,
-    format_exam_date
+    format_exam_date,
+    refresh_topic,
 )
-from datetime import date, timedelta
 
 # Lernbedarf
 assert calculate_study_need(5) == 1
@@ -41,7 +42,7 @@ test_topic = {
     "topic": "Ableitungen",
     "difficulty": 4,
     "mastery": 2,
-    "exam_date": next_week.isoformat()
+    "exam_date": next_week.isoformat(),
 }
 
 assert refresh_topic(test_topic) is True
