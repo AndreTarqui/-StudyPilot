@@ -1,1 +1,1 @@
-# No external dependencies required.
+# Anwendung und Tests verwenden ausschließlich die Python-Standardbibliothek.

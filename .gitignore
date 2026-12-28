@@ -1,23 +1,22 @@
-# Virtual environment
+# Python
 .venv/
-
-# Python cache
 __pycache__/
 *.pyc
+.ruff_cache/
 
 # Environment variables
 .env
 
-# Local user data
+# Local SQLite databases and temporary files
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Local data from earlier versions
 topics.json
 
 # Practice files
 students.json
 json_practice.py
-
-# SQL practice
 sql_practice.py
-practice.db
-
-# Local SQLite database
-studypilot.db
